@@ -54,12 +54,14 @@ module top_level(
 
 
 	logic [7:0] red, green, blue;
-	//logic [7:0] tp_r, tp_g, tp_b; 
+	logic [7:0] tp_r, tp_g, tp_b;
+	logic [7:0] pg_r, pg_g, pg_b;
 	
 	/*
 	assign red = 8'hDA; 
 	assign green = 8'h6A;
 	assign blue = 8'h4C;
+	*/
 
 
 	always_comb begin 
@@ -67,9 +69,22 @@ module top_level(
 			red = tp_r; 
 			green = tp_g; 
 			blue = tp_b; 
+		end else begin 
+			red = pg_r; 
+			green = pg_g; 
+			blue = pg_b;
 		end
 	end 
-	*/
+
+
+	test_pattern_generator mtpg(
+		.pattern_select(sw[1:0]), 
+		.h_count(h_count), 
+		.v_count(v_count), 
+		.pixel_red(tp_r),
+		.pixel_green(tp_g), 
+		.pixel_blue(tp_b)
+	);
 
 	pong my_pong(
 		.pixel_clk(clk_pixel), 
@@ -80,9 +95,9 @@ module top_level(
 		.new_frame(new_frame),
 		.h_count(h_count), 
 		.v_count(v_count), 
-		.pixel_red(red), 
-		.pixel_green(green),
-		.pixel_blue(blue)
+		.pixel_red(pg_r), 
+		.pixel_green(pg_g),
+		.pixel_blue(pg_b)
 	);
 
 	logic [9:0] tmds_10b [0:2]; 
